@@ -1,14 +1,21 @@
-import { Link } from 'react-router-dom'
+import LandingNav from '../../components/landing/LandingNav'
+import Hero from '../../components/landing/Hero'
+import Fitur from '../../components/landing/Fitur'
+import CaraKerja from '../../components/landing/CaraKerja'
+import HargaList from '../../components/landing/HargaList'
+import Footer from '../../components/landing/Footer'
 
 export default function Landing() {
   return (
-    <div className="mx-auto max-w-3xl p-8">
-      <h1 className="text-4xl font-semibold text-primary">SetorHijau</h1>
-      <p className="mt-2 text-muted">Ubah sampah jadi tabungan.</p>
-      <div className="mt-6 flex gap-3">
-        <Link to="/login" className="rounded-full bg-primary px-5 py-3 text-white">Masuk</Link>
-        <Link to="/daftar" className="rounded-full border border-outline bg-white px-5 py-3">Daftar</Link>
-      </div>
+    <div className="min-h-screen">
+      <LandingNav />
+      <main>
+        <Hero />
+        <Fitur />
+        <CaraKerja />
+        <HargaList />
+      </main>
+      <Footer />
     </div>
   )
 }
