@@ -1,21 +1,38 @@
-import { Recycle } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, Recycle } from 'lucide-react'
+import { menu } from './menu'
 
 export default function Footer() {
   return (
-    <footer className="mt-10 border-t border-outline bg-white">
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row md:px-6">
-        <div className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-full bg-primary text-white">
-            <Recycle size={16} aria-hidden="true" />
-          </span>
-          <span className="text-lg font-semibold text-primary">SetorHijau</span>
+    <footer className="rounded-t-3xl bg-primary text-white">
+      <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6">
+        <div className="flex flex-col items-center justify-between gap-4 border-b border-white/15 py-6 text-center md:flex-row md:text-left">
+          <div>
+            <h2 className="text-xl font-bold">Mulai menabung dari sampahmu</h2>
+            <p className="text-sm text-white/70">Buat akun, ajukan setoran, lalu bawa ke bank sampah.</p>
+          </div>
+          <Link
+            to="/daftar"
+            className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-secondary px-5 text-sm font-semibold text-primary transition hover:-translate-y-0.5 active:scale-95"
+          >
+            Daftar Sekarang <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
-        <nav className="flex flex-wrap justify-center gap-6 text-sm font-semibold text-muted">
-          <a href="#fitur" className="hover:text-primary">Fitur</a>
-          <a href="#cara-kerja" className="hover:text-primary">Cara Kerja</a>
-          <a href="#harga-sampah" className="hover:text-primary">Harga Sampah</a>
-        </nav>
-        <p className="text-sm text-muted">© 2026 SetorHijau. Bank Sampah Digital.</p>
+
+        <div className="flex flex-col items-center justify-between gap-3 py-4 sm:flex-row">
+          <div className="flex items-center gap-2">
+            <span className="flex size-8 items-center justify-center rounded-full bg-secondary text-primary">
+              <Recycle size={16} aria-hidden="true" />
+            </span>
+            <span className="font-semibold">SetorHijau</span>
+          </div>
+          <nav className="flex flex-wrap justify-center gap-6 text-sm font-semibold text-white/70">
+            {menu.map((m) => (
+              <a key={m.id} href={`#${m.id}`} className="transition hover:text-secondary">{m.label}</a>
+            ))}
+          </nav>
+          <p className="text-sm text-white/70">© 2026 SetorHijau. Bank Sampah Digital.</p>
+        </div>
       </div>
     </footer>
   )
