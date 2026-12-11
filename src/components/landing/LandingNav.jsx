@@ -1,35 +1,50 @@
 import { Link } from 'react-router-dom'
 import { Recycle } from 'lucide-react'
-
-const menu = [
-  { href: '#fitur', label: 'Fitur' },
-  { href: '#cara-kerja', label: 'Cara Kerja' },
-  { href: '#harga-sampah', label: 'Harga Sampah' },
-]
+import { daftarId, menu } from './menu'
+import useBagianAktif from './useBagianAktif'
 
 export default function LandingNav() {
+  const aktif = useBagianAktif(daftarId)
+
   return (
-    <header className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-4 py-6 md:px-6">
-      <Link to="/" className="flex items-center gap-2">
-        <span className="flex size-10 items-center justify-center rounded-full bg-primary text-white">
-          <Recycle size={20} aria-hidden="true" />
-        </span>
-        <span className="text-lg font-semibold text-primary">SetorHijau</span>
-      </Link>
+    <header className="sticky top-0 z-20 border-b border-outline bg-white">
+      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-4 md:px-6">
+        <a href="#" className="flex items-center gap-2">
+          <span className="flex size-8 items-center justify-center rounded-full bg-primary text-white">
+            <Recycle size={16} aria-hidden="true" />
+          </span>
+          <span className="font-semibold text-primary">SetorHijau</span>
+        </a>
 
-      <nav className="hidden gap-6 text-sm font-semibold md:flex">
-        {menu.map((m) => (
-          <a key={m.href} href={m.href} className="hover:text-primary">{m.label}</a>
-        ))}
-      </nav>
+        <nav className="hidden gap-1 text-sm font-semibold md:flex">
+          {menu.map((m) => (
+            <a
+              key={m.id}
+              href={`#${m.id}`}
+              aria-current={aktif === m.id ? 'true' : undefined}
+              className={`rounded-full px-4 py-2 transition-colors active:scale-95 ${
+                aktif === m.id ? 'bg-secondary' : 'hover:bg-background hover:text-primary'
+              }`}
+            >
+              {m.label}
+            </a>
+          ))}
+        </nav>
 
-      <div className="flex gap-2 text-sm font-semibold">
-        <Link to="/login" className="flex h-11 items-center rounded-full border border-outline bg-white px-6 text-primary">
-          Masuk
-        </Link>
-        <Link to="/daftar" className="flex h-11 items-center rounded-full bg-primary px-6 text-white hover:opacity-90">
-          Daftar
-        </Link>
+        <div className="flex gap-2 text-sm font-semibold">
+          <Link
+            to="/login"
+            className="hidden h-9 items-center rounded-full border border-outline px-4 text-primary transition-colors hover:bg-background active:scale-95 md:flex"
+          >
+            Masuk
+          </Link>
+          <Link
+            to="/daftar"
+            className="flex h-9 items-center rounded-full bg-primary px-4 text-white transition hover:opacity-90 active:scale-95"
+          >
+            Daftar
+          </Link>
+        </div>
       </div>
     </header>
   )

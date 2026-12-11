@@ -13,3 +13,24 @@
 body {
   @apply bg-background font-sans;
 }
+
+/* animasi gulir ke bagian yang dituju */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .animasi-masuk {
+    animation: masuk 0.5s ease-out;
+  }
+}
+
+/* supaya judul bagian tidak tertutup navbar */
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+@keyframes masuk {
+  from {
+    opacity: 0;
+  }
+}
