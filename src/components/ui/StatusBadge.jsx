@@ -5,8 +5,10 @@ const gaya = {
   ditolak: 'bg-red-100 text-red-800',
 }
 
-export default function StatusBadge({ status }) {
+export default function StatusBadge({ status, kecil = false }) {
   return (
-    <span className={`rounded-full px-3 py-1 text-sm capitalize ${gaya[status]}`}>{status}</span>
+    <span className={`rounded-full capitalize ${kecil ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm'} ${gaya[status]}`}>
+      {status}
+    </span>
   )
 }

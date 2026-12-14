@@ -1,26 +1,30 @@
-import { NavLink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { Recycle } from 'lucide-react'
 import { useAuth } from '../context/useAuth'
-import Button from './ui/Button'
+import MenuTengah from './dashboard/MenuTengah'
+import MenuAkun from './dashboard/MenuAkun'
 
 export default function Navbar({ menu }) {
-  const { profile, logout } = useAuth()
+  const { profile } = useAuth()
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4">
-      <p className="text-xl font-semibold">Halo, {profile?.nama}</p>
-      <nav className="flex flex-wrap gap-2">
-        {menu.map((m) => (
-          <NavLink
-            key={m.to}
-            to={m.to}
-            end
-            className={({ isActive }) => `rounded-full px-4 py-2 ${isActive ? 'bg-secondary' : 'text-muted'}`}
-          >
-            {m.label}
-          </NavLink>
-        ))}
-      </nav>
-      <Button variant="outline" onClick={logout}>Keluar</Button>
+    <header className="sticky top-0 z-20 bg-background/90 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:grid md:px-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div className="flex items-center gap-3">
+          <Link to={menu[0].to} className="flex items-center gap-2 font-semibold text-primary">
+            <span className="flex size-9 items-center justify-center rounded-full bg-primary text-white">
+              <Recycle size={18} aria-hidden="true" />
+            </span>
+            SetorHijau
+          </Link>
+          <span aria-hidden="true" className="hidden h-4 w-px bg-outline lg:block" />
+          <p className="hidden text-sm lg:block">Halo, {profile?.nama}</p>
+        </div>
+        <MenuTengah menu={menu} />
+        <div className="flex justify-end">
+          <MenuAkun />
+        </div>
+      </div>
     </header>
   )
 }
