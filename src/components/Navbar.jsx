@@ -18,7 +18,9 @@ export default function Navbar({ menu }) {
             SetorHijau
           </Link>
           <span aria-hidden="true" className="hidden h-4 w-px bg-outline lg:block" />
-          <p className="hidden text-sm lg:block">Halo, {profile?.nama}</p>
+          <p className="hidden text-sm lg:block">
+            {profile?.role === 'admin' ? 'Panel Petugas' : `Halo, ${profile?.nama}`}
+          </p>
         </div>
         <MenuTengah menu={menu} />
         <div className="flex justify-end">
