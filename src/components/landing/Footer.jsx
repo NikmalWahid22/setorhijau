@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Recycle } from 'lucide-react'
 import { menu } from './menu'
+import useAkunLanding from './useAkunLanding'
 
 export default function Footer() {
+  const akun = useAkunLanding()
+
   return (
     <footer className="rounded-t-3xl bg-primary text-white">
       <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6">
@@ -12,10 +15,10 @@ export default function Footer() {
             <p className="text-sm text-white/70">Buat akun, ajukan setoran, lalu bawa ke bank sampah.</p>
           </div>
           <Link
-            to="/daftar"
-            className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-secondary px-5 text-sm font-semibold text-primary transition hover:-translate-y-0.5 active:scale-95"
+            to={akun.masuk ? akun.tujuan : '/daftar'}
+            className={`flex h-10 shrink-0 items-center gap-2 rounded-full bg-secondary px-5 text-sm font-semibold text-primary transition hover:-translate-y-0.5 active:scale-95 ${akun.memuat ? 'invisible' : ''}`}
           >
-            Daftar Sekarang <ArrowRight size={18} aria-hidden="true" />
+            {akun.masuk ? akun.label : 'Daftar Sekarang'} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
 

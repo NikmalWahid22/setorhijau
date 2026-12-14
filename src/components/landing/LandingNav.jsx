@@ -2,9 +2,11 @@ import { Link } from 'react-router-dom'
 import { Recycle } from 'lucide-react'
 import { daftarId, menu } from './menu'
 import useBagianAktif from './useBagianAktif'
+import useAkunLanding from './useAkunLanding'
 
 export default function LandingNav() {
   const aktif = useBagianAktif(daftarId)
+  const akun = useAkunLanding()
 
   return (
     <header className="sticky top-0 z-20 border-b border-outline bg-white">
@@ -31,19 +33,30 @@ export default function LandingNav() {
           ))}
         </nav>
 
-        <div className="flex gap-2 text-sm font-semibold">
-          <Link
-            to="/login"
-            className="hidden h-9 items-center rounded-full border border-outline px-4 text-primary transition-colors hover:bg-background active:scale-95 md:flex"
-          >
-            Masuk
-          </Link>
-          <Link
-            to="/daftar"
-            className="flex h-9 items-center rounded-full bg-primary px-4 text-white transition hover:opacity-90 active:scale-95"
-          >
-            Daftar
-          </Link>
+        <div className={`flex gap-2 text-sm font-semibold ${akun.memuat ? 'invisible' : ''}`}>
+          {akun.masuk ? (
+            <Link
+              to={akun.tujuan}
+              className="flex h-9 items-center rounded-full bg-primary px-4 text-white transition hover:opacity-90 active:scale-95"
+            >
+              {akun.label}
+            </Link>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="hidden h-9 items-center rounded-full border border-outline px-4 text-primary transition-colors hover:bg-background active:scale-95 md:flex"
+              >
+                Masuk
+              </Link>
+              <Link
+                to="/daftar"
+                className="flex h-9 items-center rounded-full bg-primary px-4 text-white transition hover:opacity-90 active:scale-95"
+              >
+                Daftar
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>

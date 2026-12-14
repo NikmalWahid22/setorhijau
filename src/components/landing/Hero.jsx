@@ -2,8 +2,11 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Recycle } from 'lucide-react'
 import KartuStatistik from './KartuStatistik'
 import PolaSampah from './PolaSampah'
+import useAkunLanding from './useAkunLanding'
 
 export default function Hero() {
+  const akun = useAkunLanding()
+
   return (
     <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden">
       <PolaSampah />
@@ -22,8 +25,11 @@ export default function Hero() {
             Anda dengan mudah.
           </p>
           <div className="flex flex-wrap gap-3 text-sm font-semibold">
-            <Link to="/daftar" className="flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-white shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 active:scale-95">
-              Daftar Sekarang <ArrowRight size={18} aria-hidden="true" />
+            <Link
+              to={akun.masuk ? akun.tujuan : '/daftar'}
+              className={`flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-white shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 active:scale-95 ${akun.memuat ? 'invisible' : ''}`}
+            >
+              {akun.masuk ? akun.label : 'Daftar Sekarang'} <ArrowRight size={18} aria-hidden="true" />
             </Link>
             <a href="#harga-sampah" className="flex h-12 items-center rounded-full border border-outline bg-white px-6 text-primary transition hover:-translate-y-0.5 active:scale-95">
               Lihat Harga

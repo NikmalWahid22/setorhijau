@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
-import { House, LogIn } from 'lucide-react'
+import { CircleUser, House, LogIn } from 'lucide-react'
 import { daftarId, menu } from './menu'
 import useBagianAktif from './useBagianAktif'
+import useAkunLanding from './useAkunLanding'
 
 const gaya = 'flex flex-1 flex-col items-center gap-1 py-2 text-xs font-semibold active:scale-95'
 
@@ -19,6 +20,7 @@ function Isi({ Ikon, label, aktif }) {
 // navigasi bawah, hanya tampil di HP
 export default function BottomNav() {
   const aktif = useBagianAktif(daftarId)
+  const akun = useAkunLanding()
 
   return (
     <nav
@@ -33,8 +35,8 @@ export default function BottomNav() {
           <Isi Ikon={m.Ikon} label={m.label.replace(' Sampah', '')} aktif={aktif === m.id} />
         </a>
       ))}
-      <Link to="/login" className={gaya}>
-        <Isi Ikon={LogIn} label="Masuk" />
+      <Link to={akun.masuk ? akun.tujuan : '/login'} className={`${gaya} ${akun.memuat ? 'invisible' : ''}`}>
+        {akun.masuk ? <Isi Ikon={CircleUser} label="Aplikasi" /> : <Isi Ikon={LogIn} label="Masuk" />}
       </Link>
     </nav>
   )
