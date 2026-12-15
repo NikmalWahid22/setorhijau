@@ -33,4 +33,4 @@ export default function TabelNasabah({ daftar }) {
       </ul>
     </div>
   )
-}git 
+}
